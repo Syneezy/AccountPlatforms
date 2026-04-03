@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="theme-color" content="#6b8e23">
+  <meta name="description" content="Tautan Akun media sosial Syneez">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Syneez</title>
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/Favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/Favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/Favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/Favicon/android-chrome-512x512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/Favicon/android-chrome-192x192.png">
+  <link rel="shortcut icon" href="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/Favicon/favicon.ico">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --olive: #6b8e23;
+      --olive-dark: #556b2f;
+      --olive-soft: #8fb339;
+      --bg-card: #0c0f0c;
+      --bg-surface: #111411;
+      --text-light: #f0f3ea;
+      --text-dim: #c2cfb0;
+      --border-dim: rgba(107, 142, 35, 0.3);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.4);
+      --transition: all 0.2s ease;
+    }
+
+    body {
+      background: radial-gradient(circle at 30% 20%, #111b0c 0%, #030503 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 25% 40%, rgba(107, 142, 35, 0.02) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: 0;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; backdrop-filter: blur(2px); }
+      100% { opacity: 1; backdrop-filter: blur(0); }
+    }
+
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: 2.5rem;
+      padding: 2rem 1.8rem;
+      position: relative;
+      z-index: 2;
+      border: 1px solid var(--border-dim);
+      box-shadow: var(--shadow-sm), 0 0 0 1px rgba(107, 142, 35, 0.1);
+      transition: box-shadow 0.3s, transform 0.2s;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    .avatar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--olive);
+      box-shadow: 0 0 16px rgba(107, 142, 35, 0.5);
+      transition: var(--transition);
+      background: #20241c;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(135deg, #f7f9ef, #c2da9c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .email {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: var(--text-dim);
+      border-bottom: 1px dashed var(--olive);
+      display: inline-block;
+      width: auto;
+      margin: 0 auto 0.8rem auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .bio {
+      text-align: center;
+      font-size: 0.9rem;
+      background: rgba(30, 35, 24, 0.6);
+      backdrop-filter: blur(2px);
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      max-width: 85%;
+      margin: 0 auto 2rem auto;
+      color: #d8e4c4;
+      border: 0.5px solid rgba(107, 142, 35, 0.3);
+      font-weight: 450;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #0a0c09;
+      border: 1.5px solid var(--olive);
+      border-radius: 80px;
+      padding: 0.85rem 1.4rem;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 570;
+      font-size: 1rem;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn i {
+      width: 1.8rem;
+      font-size: 1.6rem;
+      text-align: center;
+      color: #c6df9c;
+      pointer-events: none;
+    }
+
+    .btn span {
+      flex: 1;
+      text-align: left;
+      font-weight: 520;
+      letter-spacing: -0.2px;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .btn:hover {
+        background: var(--olive);
+        border-color: var(--olive-soft);
+        color: #0a0f05;
+      }
+      .btn:hover i {
+        color: #1e2a0c;
+      }
+    }
+
+    .btn:active {
+      background: var(--olive-dark);
+      transform: scale(0.98);
+      transition: 0.05s linear;
+    }
+
+    .btn::before, .btn::after {
+      display: none !important;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #7d8f6a;
+      border-top: 1px solid rgba(107, 142, 35, 0.25);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    img, .btn, .card {
+      user-select: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--olive-soft);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 1.6rem 1.2rem; }
+      .name { font-size: 1.7rem; }
+      .avatar-img { width: 90px; height: 90px; }
+      .btn { padding: 0.7rem 1.2rem; font-size: 0.9rem; }
+      .btn i { font-size: 1.4rem; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="avatar">
+    <img class="avatar-img" 
+         src="https://raw.githubusercontent.com/Syneezy/images/refs/heads/main/syneez.png"
+         alt="Foto profil Syneez"
+         onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%276b8e23%27/%3E%3Ctext x=%2750%27 y=%2767%27 font-size=%2742%27 text-anchor=%27middle%27 fill=%27white%27%3ES%3C/text%3E%3C/svg%3E';">
+  </div>
+
+  <h1 class="name">Syneez</h1>
+  <div style="text-align: center;">
+    <span class="email">Syneez.gg@gmail.com</span>
+  </div>
+  <div class="bio">
+    <i class="fas fa-leaf" style="margin-right: 6px; font-size: 0.8rem;"></i> Akun Syneez yang lainnya
+  </div>
+
+  <div class="links">
+    <a href="#" class="btn" data-platform="youtube" id="ytLink">
+      <i class="fab fa-youtube"></i>
+      <span>YouTube</span>
+    </a>
+    <a href="#" class="btn" data-platform="tiktok" id="ttLink">
+      <i class="fab fa-tiktok"></i>
+      <span>TikTok</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    Hallo! :D
+  </div>
+</div>
+
+<script>
+  (function() {
+    window.addEventListener('error', function(e) {
+      e.preventDefault();
+      return true;
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      e.preventDefault();
+    });
+
+    const LIVE_URLS = {
+      youtube: 'https://www.youtube.com/@NeezGo',
+      tiktok: 'https://www.tiktok.com/@sayneezy'
+    };
+
+    function safeGetElement(id) {
+      try {
+        return document.getElementById(id);
+      } catch(e) { return null; }
+    }
+
+    try {
+      const protectSelectors = ['.btn', '.avatar-img', '.card'];
+      protectSelectors.forEach(sel => {
+        const els = document.querySelectorAll(sel);
+        els.forEach(el => {
+          el.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+        });
+      });
+      window.addEventListener('dragstart', (e) => {
+        if (e.target.tagName === 'IMG' || e.target.closest?.('.btn')) {
+          e.preventDefault();
+          return false;
+        }
+      });
+    } catch(e) {}
+
+    let isProcessing = false;
+    const createSafeHandler = (platform) => {
+      return function(event) {
+        try {
+          event.preventDefault();
+          event.stopPropagation();
+          
+          if (isProcessing) return;
+          isProcessing = true;
+          
+          const btn = event.currentTarget;
+          if (!btn) return;
+          
+          const originalBg = btn.style.backgroundColor;
+          btn.style.backgroundColor = '#8fb339';
+          setTimeout(() => {
+            try { btn.style.backgroundColor = originalBg; } catch(e) {}
+          }, 120);
+          
+          const url = LIVE_URLS[platform.toLowerCase()];
+          if (url && typeof url === 'string' && url.startsWith('https://')) {
+            setTimeout(() => {
+              try {
+                window.open(url, '_blank', 'noopener,noreferrer');
+              } catch(e) {
+                window.location.href = url;
+              }
+            }, 50);
+          }
+          
+          setTimeout(() => { isProcessing = false; }, 300);
+        } catch(err) {
+          isProcessing = false;
+        }
+      };
+    };
+
+    function attachSafeListener(element, platform) {
+      if (!element) return;
+      const newBtn = element.cloneNode(true);
+      element.parentNode?.replaceChild(newBtn, element);
+      
+      const handler = createSafeHandler(platform);
+      newBtn.addEventListener('click', handler);
+      newBtn.addEventListener('touchstart', function(e) {
+        try { this.style.transform = 'scale(0.98)'; } catch(e) {}
+      }, { passive: true });
+      newBtn.addEventListener('touchend', function() {
+        try { this.style.transform = ''; } catch(e) {}
+      });
+      
+      return newBtn;
+    }
+    
+    const ytBtn = safeGetElement('ytLink');
+    const ttBtn = safeGetElement('ttLink');
+    attachSafeListener(ytBtn, 'youtube');
+    attachSafeListener(ttBtn, 'tiktok');
+
+    try {
+      const linksContainer = document.querySelector('.links');
+      if (linksContainer) {
+        const allBtns = Array.from(linksContainer.querySelectorAll('.btn'));
+        const validNames = ['youtube', 'tiktok'];
+        for (let btn of allBtns) {
+          const spanText = btn.querySelector('span')?.innerText?.toLowerCase() || '';
+          if (!validNames.some(v => spanText.includes(v))) {
+            btn.remove();
+          }
+        }
+        const currentBtns = Array.from(linksContainer.querySelectorAll('.btn'));
+        const ytIndex = currentBtns.findIndex(b => b.querySelector('span')?.innerText?.toLowerCase().includes('youtube'));
+        const ttIndex = currentBtns.findIndex(b => b.querySelector('span')?.innerText?.toLowerCase().includes('tiktok'));
+        if (ytIndex > ttIndex && ytIndex !== -1 && ttIndex !== -1) {
+          linksContainer.insertBefore(currentBtns[ytIndex], currentBtns[ttIndex]);
+        }
+      }
+    } catch(e) {}
+
+    try {
+      const newYt = document.querySelector('#ytLink, .btn[data-platform="youtube"]');
+      const newTt = document.querySelector('#ttLink, .btn[data-platform="tiktok"]');
+      if (newYt) newYt.setAttribute('title', 'Buka YouTube Syneez (@NeezGo)');
+      if (newTt) newTt.setAttribute('title', 'Buka TikTok Syneez (@sayneezy)');
+    } catch(e) {}
+
+    try {
+      const avatarImg = document.querySelector('.avatar-img');
+      if (avatarImg && !avatarImg.complete) {
+        avatarImg.onerror = function() {
+          if (!this.dataset.fallback) {
+            this.dataset.fallback = 'true';
+            this.src = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%276b8e23%27/%3E%3Ctext x=%2750%27 y=%2767%27 font-size=%2742%27 text-anchor=%27middle%27 fill=%27white%27%3ES%3C/text%3E%3C/svg%3E';
+          }
+        };
+      }
+    } catch(e) {}
+
+    const allButtons = document.querySelectorAll('.btn');
+    allButtons.forEach(btn => {
+      btn.style.touchAction = 'manipulation';
+    });
+
+    if ('ontouchstart' in window) {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('touchstart', function() {
+          this.classList.add('touch-active');
+        });
+        btn.addEventListener('touchend', function() {
+          setTimeout(() => this.classList.remove('touch-active'), 100);
+        });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
